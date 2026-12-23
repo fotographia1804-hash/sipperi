@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+/* SIPPERI colours*/
+@theme {
+  --color-navy: #032d66;
+  --color-navy-line: #0d4a9a;
+  --color-brand: #0d53af;
+  --color-gold: #ecae30;
+  --color-soft: #f2f7ff;
+  --color-page: #f9fbfd;
+}
+
+@theme inline {
+  --font-sans: var(--font-figtree);
+}
+
+body {
+  background: var(--color-page);
+  color: #0f172a;
+  font-family: var(--font-figtree), Arial, sans-serif;
+}
