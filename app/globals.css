@@ -19,3 +19,51 @@ body {
   color: #0f172a;
   font-family: var(--font-figtree), Arial, sans-serif;
 }
+
+ 
+/* animation*/
+@keyframes muncul-naik {
+  from { opacity: 0; transform: translateY(24px); }
+}
+@keyframes popup-masuk {
+  from { opacity: 0; transform: translateY(16px) scale(0.96); }
+}
+@keyframes latar-masuk {
+  from { opacity: 0; }
+}
+ 
+/* Hanya untuk pengunjung yang tidak mematikan animasi di perangkatnya */
+@media (prefers-reduced-motion: no-preference) {
+  /* Klik menu: halaman bergeser halus */
+  html { scroll-behavior: smooth; }
+ 
+  /* Bagian paling atas muncul saat halaman dibuka */
+  main > section:first-of-type > div > * {
+    animation: muncul-naik 0.6s ease-out backwards;
+  }
+  main > section:first-of-type > div > *:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+  /* Kartu kuning dan putih di bawahnya ikut muncul saat halaman dibuka */
+  main > section:nth-of-type(2) > * {
+    animation: muncul-naik 0.6s ease-out 0.3s backwards;
+  }
+ 
+  /* Popup Lacak */
+  dialog[open] { animation: popup-masuk 0.25s ease-out; }
+  dialog[open]::backdrop { animation: latar-masuk 0.25s ease-out; }
+ 
+  /* Tombol naik sedikit saat disentuh mouse */
+  main :is(a, button).rounded-full { transition: transform 0.2s ease; }
+  main :is(a, button).rounded-full:hover { transform: translateY(-2px); }
+ 
+  /* Bagian lain muncul saat di-scroll */
+  @supports (animation-timeline: view()) {
+    main > section:nth-of-type(n + 3) > * {
+      animation: muncul-naik ease-out backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 200px;
+    }
+  }
+}
+ 

@@ -25,7 +25,6 @@ export default function Syarat() {
           />
         </div>
  
-        {/* The list of permits goes below this line later */}
         <div className="mt-6 border-t border-slate-200" />
       </div>
     </section>

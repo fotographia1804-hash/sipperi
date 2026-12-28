@@ -2,6 +2,7 @@
  
 import { useState } from "react";
 import { MapPin, Phone, Send } from "lucide-react";
+import { kirimAduan } from "../lib/api";
  
 const topics = [
   "Proses lambat",
@@ -19,12 +20,43 @@ const fieldStyle =
 export default function FormKomplain() {
   const [topic, setTopic] = useState(topics[0]);
   const [message, setMessage] = useState("");
-  const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [nomorTiket, setNomorTiket] = useState("");
+  const [error, setError] = useState("");
+
+  // ngirim isi formulir ke backend
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault(); // supaya halaman tidak reload
+    const form = event.currentTarget;
+    const data = new FormData(form);
+
+    setLoading(true);
+    setError("");
+    setNomorTiket("");
+    try {
+      const hasil = await kirimAduan({
+        topik: topic,
+        nama: String(data.get("name") ?? ""),
+        kontak: String(data.get("contact") ?? ""),
+        nomorPendaftaran: String(data.get("registrationNumber") ?? ""),
+        isi: message,
+      });
+      setNomorTiket(hasil.nomorTiket);
+      // Kosongkan formulir setelah berhasil
+      form.reset();
+      setMessage("");
+      setTopic(topics[0]);
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setLoading(false);
+    }
+  }
  
   return (
     <section id="pengaduan" className="border-t border-slate-200">
       <div className="mx-auto grid max-w-[1248px] gap-12 px-6 py-24 lg:grid-cols-[1fr_664px]">
-        {/* Left side: heading and contact details */}
+        {/* kontak n ditel */}
         <div>
           <p className="text-xs font-bold tracking-widest text-brand">
             PENGADUAN
@@ -64,13 +96,9 @@ export default function FormKomplain() {
           </div>
         </div>
  
-        {/* Right side: the form */}
+        {/* form */}
         <form
-          onSubmit={(event) => {
-            // Stops the page from reloading. Send the data to the API here later.
-            event.preventDefault();
-            setSubmitted(true);
-          }}
+          onSubmit={handleSubmit}
           className="rounded-3xl border border-slate-200 bg-white p-6 text-sm font-semibold md:p-8"
         >
           <fieldset>
@@ -144,12 +172,28 @@ export default function FormKomplain() {
             </p>
             <button
               type="submit"
-              className="flex cursor-pointer items-center gap-2 rounded-full bg-brand px-5 py-3 text-white"
+              disabled={loading}
+              className="flex cursor-pointer items-center gap-2 rounded-full bg-brand px-5 py-3 text-white disabled:opacity-60"
             >
               <Send size={18} />
-              Kirim aduan
+              {loading ? "Mengirim..." : "Kirim aduan"}
             </button>
           </div>
+
+          {/* Pesan berhasil, berisi nomor tiket */}
+          {nomorTiket && (
+            <p role="status" className="mt-4 rounded-xl bg-soft p-4 text-brand">
+              Aduan terkirim. Nomor tiket Anda: <strong>{nomorTiket}</strong>.
+              Simpan nomor ini, kami akan membalas melalui kontak yang Anda isi.
+            </p>
+          )}
+
+          {/* Pesan gagal */}
+          {error && (
+            <p role="alert" className="mt-4 rounded-xl bg-red-50 p-4 text-red-700">
+              {error}
+            </p>
+          )}
         </form>
       </div>
     </section>

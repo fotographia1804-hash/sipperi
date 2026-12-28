@@ -33,7 +33,7 @@ export default function Steps() {
       </h2>
  
       <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_516px]">
-        {/* Left side: the four steps */}
+        {/* tutorial yg tulisan */}
         <ol className="space-y-8 lg:pt-4">
           {langkah.map((step, index) => (
             <li key={step.title} className="flex gap-6">

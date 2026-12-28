@@ -9,16 +9,16 @@ import {
  
 const services = [
   {
+    title: "Petunjuk & Tutorial",
+    text: "Panduan langkah demi langkah dan video pendaftaran.",
+    href: "#petunjuk",
+    icon: MessageCircleQuestionMark,
+  },
+  {
     title: "Cek Status",
     text: "Lihat tahap terbaru permohonan Anda secara langsung.",
     href: "#cek-status",
     icon: BadgePlus,
-  },
-  {
-    title: "Pengaduan",
-    text: "Punya keluhan atau aduan? Sampaikan, kami tindak lanjuti.",
-    href: "#pengaduan",
-    icon: MessagesSquare,
   },
   {
     title: "Syarat Perizinan",
@@ -26,19 +26,18 @@ const services = [
     href: "#syarat",
     icon: List,
   },
-  {
-    title: "Petunjuk & Tutorial",
-    text: "Panduan langkah demi langkah dan video pendaftaran.",
-    href: "#petunjuk",
-    icon: MessageCircleQuestionMark,
+  {    
+    title: "Pengaduan",
+    text: "Punya keluhan atau aduan? Sampaikan, kami tindak lanjuti.",
+    href: "#pengaduan",
+    icon: MessagesSquare,
   },
 ];
  
 export default function ServiceCards() {
   return (
-    // The negative top margin pulls the cards up over the navy area
     <section className="relative mx-auto -mt-16 grid max-w-[1248px] gap-8 px-6 lg:grid-cols-[487px_1fr]">
-      {/* Yellow card */}
+      {/* yg kuning */}
       <div className="relative flex min-h-[418px] flex-col items-start overflow-hidden rounded-3xl bg-gold p-8 text-navy">
         <p className="text-xs font-bold tracking-widest">DAFTAR ONLINE</p>
         <h2 className="mt-3 text-3xl leading-tight font-bold tracking-tight">
@@ -59,7 +58,7 @@ export default function ServiceCards() {
         </a>
       </div>
  
-      {/* White list card */}
+      {/* yg putih */}
       <div className="divide-y divide-slate-200 rounded-3xl border border-slate-100 bg-white px-6 text-slate-900">
         {services.map((service) => (
           <a

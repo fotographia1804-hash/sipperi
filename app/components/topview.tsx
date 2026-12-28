@@ -1,11 +1,19 @@
-import { ArrowRight, FileInput, Search, ShieldCheck } from "lucide-react";
- 
-const examples = ["SIP-2026-004127", "SIP-2026-003981", "SIP-2026-004210"];
+import Image from "next/image";
+import { FileInput, ShieldCheck } from "lucide-react";
+import CekStatus from "./cek-status";
  
 export default function top() {
   return (
-    <section className="bg-navy text-white">
-      <div className="mx-auto grid max-w-[1248px] items-center gap-12 px-6 pt-16 pb-32 lg:grid-cols-[1fr_632px]">
+    <section className="relative overflow-hidden bg-navy text-white">
+      <Image
+        src="/ampera.png"
+        alt=""
+        width={1667}
+        height={856}
+        loading="eager"
+        className="pointer-events-none absolute bottom-0 left-1/2 w-[560px] max-w-none -translate-x-1/2 mask-x-from-70% mask-x-to-100% md:w-[700px]"
+      />
+      <div className="relative mx-auto grid max-w-[1248px] items-center gap-12 px-6 pt-16 pb-65 lg:grid-cols-[1fr_632px]">
         {/* Left side: heading and buttons */}
         <div>
           <p className="text-xs font-bold tracking-widest text-gold">
@@ -39,48 +47,7 @@ export default function top() {
             Layanan resmi Pemerintah Kota Palembang
           </p>
         </div>
- 
-        {/* Right side: status check box */}
-        <div
-          id="cek-status"
-          className="rounded-3xl bg-white p-6 text-slate-900 shadow-2xl md:p-8"
-        >
-          <h2 className="text-2xl font-bold tracking-tight">
-            Cek status permohonan
-          </h2>
-          <p className="mt-1 text-sm text-slate-600">
-            Masukkan nomor pendaftaran yang tertera di Bukti Penerimaan (BP).
-          </p>
- 
-          <div className="mt-6 flex items-center gap-3 rounded-full border border-slate-200 bg-soft p-1.5 pl-5">
-            <Search size={20} className="shrink-0 text-slate-500" />
-            <input
-              type="text"
-              aria-label="Nomor pendaftaran"
-              placeholder="Contoh: SIP-2026-004127"
-              className="min-w-0 flex-1 bg-transparent outline-none placeholder:text-slate-500"
-            />
-            <button
-              type="button"
-              className="flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white"
-            >
-              Lacak
-              <ArrowRight size={16} />
-            </button>
-          </div>
- 
-          <div className="mt-4 flex flex-wrap items-center gap-2 text-xs">
-            <span className="text-slate-500">Coba contoh:</span>
-            {examples.map((example) => (
-              <span
-                key={example}
-                className="rounded-full bg-slate-200/70 px-3 py-2 font-medium"
-              >
-                {example}
-              </span>
-            ))}
-          </div>
-        </div>
+        <CekStatus />
       </div>
     </section>
   );
